@@ -1,0 +1,26 @@
+---
+import Brand from './Brand.astro';
+import { MAPS_OFICIAL, addressLine, clinic, directWhatsApp } from '../data/clinic';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+
+<header id="inicio" class:list={['site-header', { 'site-header--compact': compact }]}>
+  {!compact && <div class="notice">Consultas e exames no mesmo lugar</div>}
+  <div class="header-row wrap">
+    {!compact && (
+      <a class="header-contact" href={MAPS_OFICIAL} target="_blank" rel="noopener noreferrer">
+        <strong>{clinic.street}</strong>
+        <span>{addressLine}</span>
+      </a>
+    )}
+    <Brand href={compact ? '/' : '#inicio'} />
+    {!compact && (
+      <a class="header-contact header-contact--right" href={directWhatsApp} target="_blank" rel="noopener noreferrer" aria-label={`Agendamento pelo WhatsApp, ${clinic.phone}`}>
+        <strong>Agendamento pelo WhatsApp</strong>
+        <span>{clinic.phone}</span>
+      </a>
+    )}
+  </div>
+</header>

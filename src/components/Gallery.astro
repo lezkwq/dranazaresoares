@@ -1,0 +1,30 @@
+---
+import { rooms } from '../data/content';
+---
+
+<section class="section gallery wrap" id="clinica" aria-labelledby="clinica-titulo">
+  <h2 id="clinica-titulo" class="section-title">Conheça a clínica</h2>
+  <div class="gallery-grid">
+    {rooms.map(({ photo, alt, width, height }, index) => (
+      <a href={`/images/clinica/${photo}.jpg`} data-gallery-index={index} aria-label={`Ampliar foto: ${alt}`}>
+        <img src={`/images/clinica/${photo}.jpg`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      </a>
+    ))}
+  </div>
+  <p class="photo-credit">Fotos da clínica via Google Maps. Espaço de apoio: Charles Granhen.</p>
+</section>
+
+<dialog class="lightbox" id="fotos-clinica" aria-labelledby="foto-descricao">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" type="button" aria-label="Fechar fotos" autofocus><span aria-hidden="true">×</span></button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-photo" alt="" />
+      <figcaption id="foto-descricao" aria-live="polite"></figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      <button type="button" data-gallery-step="-1" aria-label="Foto anterior"><span aria-hidden="true">‹</span></button>
+      <span id="foto-posicao" aria-hidden="true"></span>
+      <button type="button" data-gallery-step="1" aria-label="Próxima foto"><span aria-hidden="true">›</span></button>
+    </div>
+  </div>
+</dialog>

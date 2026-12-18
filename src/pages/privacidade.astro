@@ -1,0 +1,39 @@
+---
+import Header from '../components/Header.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { clinic, phoneHref } from '../data/clinic';
+---
+
+<SiteLayout
+  title={`Política de Privacidade | ${clinic.name}`}
+  description="Entenda como funciona o pedido de avaliação pelo WhatsApp e como entrar em contato com a Clínica Dra. Nazaré Soares sobre seus dados."
+  pathname="/privacidade"
+>
+  <Header compact />
+  <main class="privacy wrap" id="conteudo" tabindex="-1">
+    <a class="text-link" href="/">Voltar ao site</a>
+    <article>
+      <h1>Política de Privacidade</h1>
+      <p>Esta página explica como a {clinic.name}, na {clinic.street}, em {clinic.city}, {clinic.region}, utiliza as informações de quem visita o site ou pede atendimento.</p>
+
+      <h2>Quando você acessa o site</h2>
+      <p>A hospedagem é feita pela Vercel. Para entregar as páginas e manter o serviço funcionando, a infraestrutura pode processar informações técnicas como endereço IP, horário do acesso, navegador e página solicitada.</p>
+
+      <h2>Quando você solicita uma avaliação</h2>
+      <p>O formulário usa seu nome e, se você quiser informar, seu interesse. O site monta a mensagem no seu navegador. Ao continuar, esses dados são encaminhados ao WhatsApp para abrir a conversa. Você pode revisar a mensagem e decidir se quer enviá-la à recepção.</p>
+      <p>Use esse canal para combinar o atendimento. Evite incluir laudos, documentos, fotografias ou detalhes do seu histórico de saúde no pedido de horário.</p>
+
+      <h2>Uso e conservação</h2>
+      <p>O site não mantém um cadastro dos pedidos. Os campos ficam na memória da página enquanto você a utiliza. Se enviar a mensagem, a equipe poderá usar as informações para responder e organizar o atendimento. A conservação das conversas depende da finalidade do contato, das obrigações aplicáveis e das configurações da plataforma. Para informações sobre um pedido específico, fale com a clínica.</p>
+
+      <h2>Links e serviços externos</h2>
+      <p>Quando você abre o WhatsApp, o Google Maps ou uma rede social, passa a utilizar um serviço externo. Cada plataforma tem suas próprias regras de privacidade. O endereço aberto e a mensagem preparada podem constar no histórico do seu navegador.</p>
+
+      <h2>Cookies</h2>
+      <p>Esta versão do site não utiliza cookies de publicidade nem ferramentas de análise de comportamento. Os serviços externos que você escolher acessar podem utilizar cookies próprios.</p>
+
+      <h2>Seus direitos e contato</h2>
+      <p>Para saber se a clínica utiliza seus dados, pedir acesso, correção ou exclusão quando aplicável, ou esclarecer dúvidas sobre o uso das suas informações, ligue para <a href={phoneHref}>{clinic.phone}</a> e peça para falar sobre privacidade. Podemos precisar confirmar sua identidade para proteger suas informações.</p>
+    </article>
+  </main>
+</SiteLayout>

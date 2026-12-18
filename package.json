@@ -1,0 +1,30 @@
+{
+  "name": "clinica-dra-nazare-soares",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/preview.mjs",
+    "lint": "eslint .",
+    "check": "astro check",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource/pt-sans": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.10.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

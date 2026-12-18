@@ -1,0 +1,36 @@
+---
+import { directWhatsApp, clinic, phoneHref } from '../data/clinic';
+import { interests } from '../data/content';
+---
+
+<form id="pedido-avaliacao" class="appointment" aria-label="Pedido de avaliação" novalidate>
+  <div class="fields">
+    <div>
+      <label class="visually-hidden" for="nome">Seu nome</label>
+      <input id="nome" placeholder="Seu nome" type="text" autocomplete="given-name" required aria-describedby="erro-nome" />
+      <p class="field-error" id="erro-nome" hidden>Digite seu nome para continuar.</p>
+    </div>
+    <div>
+      <label class="visually-hidden" for="interesse">O que você procura?</label>
+      <select id="interesse">
+        <option value="">O que você procura?</option>
+        {interests.map(({ id, title }) => <option value={id}>{title}</option>)}
+      </select>
+    </div>
+  </div>
+  <button id="enviar-avaliacao" class="button appointment-submit" type="submit" aria-describedby="aviso-whatsapp" disabled>Solicitar avaliação</button>
+  <p class="appointment-note" id="aviso-whatsapp">
+    <span class="note-full">Nome e interesse serão abertos no WhatsApp para você revisar.</span>
+    <span class="note-short">Revise seus dados no WhatsApp.</span>
+    <a href="/privacidade" target="_blank" rel="noopener noreferrer" aria-label="Privacidade (abre em nova aba)">Privacidade</a>
+  </p>
+  <p class="appointment-fallback" id="alternativa-whatsapp" hidden>
+    <a id="abrir-conversa" href={directWhatsApp} target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a>
+    <span> ou ligue para <a href={phoneHref}>{clinic.phone}</a>.</span>
+  </p>
+</form>
+<noscript>
+  <style is:inline>.appointment { display: none; }</style>
+  <a class="button appointment-submit" href={directWhatsApp} target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+  <p class="appointment-note"><a href="/privacidade">Privacidade</a></p>
+</noscript>

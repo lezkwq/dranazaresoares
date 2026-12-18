@@ -1,0 +1,31 @@
+---
+import Brand from './Brand.astro';
+import { MAPS_OFICIAL, addressLine, clinic, directWhatsApp } from '../data/clinic';
+
+const year = new Intl.DateTimeFormat('pt-BR', { year: 'numeric', timeZone: 'America/Sao_Paulo' }).format();
+---
+
+<footer id="rodape" class="footer dark">
+  <div class="wrap">
+    <section class="closing" aria-labelledby="encerramento-titulo">
+      <h2 id="encerramento-titulo">Quer marcar uma consulta em Marituba?</h2>
+      <a class="button" href="#avaliacao" data-appointment-link>Solicitar minha avaliação</a>
+    </section>
+
+    <div class="footer-details">
+      <Brand href="#inicio" />
+      <div>
+        <p><strong>Responsável técnica</strong><br />{clinic.dentist}, cirurgiã-dentista, {clinic.registration}</p>
+        <address>
+          <a href={MAPS_OFICIAL} target="_blank" rel="noopener noreferrer">{clinic.street}<br />{addressLine}</a>
+        </address>
+      </div>
+      <nav class="footer-links" aria-label="Canais da clínica">
+        <a href={directWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        {clinic.social.map(({ label, href }) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
+        <a href="/privacidade">Política de Privacidade</a>
+      </nav>
+    </div>
+    <p class="copyright">© {year} {clinic.name}. Todos os direitos reservados.</p>
+  </div>
+</footer>

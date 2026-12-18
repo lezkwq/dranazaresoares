@@ -1,0 +1,150 @@
+---
+import Header from '../components/Header.astro';
+import Appointment from '../components/Appointment.astro';
+import Gallery from '../components/Gallery.astro';
+import Footer from '../components/Footer.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { clinic, addressLine, directWhatsApp, MAPS_OFICIAL, phoneHref } from '../data/clinic';
+import { benefits, information, questions, treatments } from '../data/content';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: clinic.name,
+  url: `${clinic.origin}/`,
+  telephone: clinic.phoneNumber,
+  image: `${clinic.origin}${clinic.logo}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: clinic.street,
+    addressLocality: clinic.city,
+    addressRegion: clinic.region,
+    addressCountry: 'BR',
+  },
+  hasMap: MAPS_OFICIAL,
+};
+---
+
+<SiteLayout
+  title={`Dentista em Marituba, PA | ${clinic.name}`}
+  description="Consultas, exames e tratamentos odontológicos na Rua Decouville, em Marituba. Conheça a clínica e solicite uma avaliação pelo WhatsApp."
+  structuredData={structuredData}
+>
+  <Header />
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" id="avaliacao" aria-labelledby="avaliacao-titulo">
+      <div class="hero-photo" aria-hidden="true">
+        <img src="/images/clinica/hero-nazare.jpg" alt="" width="435" height="340" fetchpriority="high" />
+      </div>
+      <div class="hero-inner wrap">
+        <h1 id="avaliacao-titulo">Dentista em <span>Marituba</span></h1>
+        <p class="hero-intro">Cuide do seu sorriso com a equipe da Dra. Nazaré Soares. <strong>Solicite sua avaliação.</strong></p>
+        <Appointment />
+      </div>
+    </section>
+
+    <section class="section benefits wrap" aria-labelledby="beneficios-titulo">
+      <h2 id="beneficios-titulo" class="section-title">Sua consulta na <span>Clínica Dra. Nazaré Soares</span></h2>
+      <div class="three-col">
+        {benefits.map(({ photo, alt, title, description }) => (
+          <article>
+            <img src={`/images/clinica/${photo}.jpg`} width="624" height="624" alt={alt} loading="lazy" decoding="async" />
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+      <p class="photo-credit">Fotos dos ambientes via Google Maps.</p>
+    </section>
+
+    <section class="section treatments wrap" id="tratamentos" aria-labelledby="tratamentos-titulo">
+      <h2 id="tratamentos-titulo" class="section-title">Tratamentos odontológicos</h2>
+      <p class="section-intro">O que você gostaria de cuidar?</p>
+      <div class="three-col treatment-grid">
+        {treatments.map(({ id, title, description }) => (
+          <article>
+            <img src={`/images/icones/${id}.png`} width="180" height="180" alt="" loading="lazy" decoding="async" />
+            <h3><a href="#avaliacao" data-appointment-link data-interest={id}>{title}</a></h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section profile dark" id="doutora" aria-labelledby="doutora-titulo">
+      <div class="wrap two-col">
+        <img src="/images/clinica/dra-nazare.jpg" alt="Dra. Nazaré Soares ao lado do equipamento de radiologia da clínica" width="610" height="533" loading="lazy" decoding="async" />
+        <div>
+          <h2 id="doutora-titulo">{clinic.dentist}</h2>
+          <p class="profile-position">Cirurgiã-dentista <span>{clinic.registration}</span></p>
+          <p>Na nossa clínica, a primeira conversa começa com o que trouxe você até aqui. Pode ser uma dúvida sobre o sorriso, um incômodo ao mastigar ou a hora de levar seu filho ao dentista.</p>
+          <p>Se for preciso fazer exames, explicamos para que servem e quais deles podem ser feitos aqui na Rua Decouville.</p>
+        </div>
+      </div>
+    </section>
+
+    <Gallery />
+
+    <section class="reviews" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+      <div class="wrap review-row">
+        <div>
+          <h2 id="avaliacoes-titulo">O que os pacientes dizem no Google</h2>
+          <p class="rating"><strong>4,8 de 5</strong> em 368 avaliações no Google</p>
+          <p class="review-date">Nota e quantidade registradas em dezembro de 2026.</p>
+        </div>
+        <a class="text-link" href={MAPS_OFICIAL} target="_blank" rel="noopener noreferrer">Ver avaliações no Google</a>
+      </div>
+    </section>
+
+    <section class="section location dark" id="localizacao" aria-labelledby="localizacao-titulo">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="localizacao-titulo">Como chegar</h2>
+          <address>
+            <a href={MAPS_OFICIAL} target="_blank" rel="noopener noreferrer">
+              {clinic.street}<br />{addressLine}
+            </a>
+          </address>
+          <h3>Atendimento</h3>
+          <p>Para confirmar os horários da semana e de sábado, fale com a recepção antes de sair de casa.</p>
+          <a class="phone" href={phoneHref}>{clinic.phone}</a>
+        </div>
+        <figure>
+          <a href={MAPS_OFICIAL} target="_blank" rel="noopener noreferrer" aria-label="Abrir a ficha da Clínica Dra. Nazaré Soares no Google Maps">
+            <img src="/images/clinica/fachada.jpg" alt="Fachada da Clínica Dra. Nazaré Soares na Rua Decouville" width="508" height="599" loading="lazy" decoding="async" />
+          </a>
+          <figcaption class="photo-credit">Foto da clínica via Google Maps.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section details wrap" aria-label="Informações práticas para sua visita">
+      <div class="three-col visit-grid">
+        {information.map(({ id, title, description }) => (
+          <article>
+            <img src={`/images/icones/${id}.png`} width="180" height="180" alt="" loading="lazy" decoding="async" />
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+      <section class="faq" aria-labelledby="duvidas-titulo">
+        <h2 id="duvidas-titulo" class="section-title">Antes da consulta</h2>
+        {questions.map(({ question, answer }, index) => (
+          <details name="consulta">
+            <summary aria-controls={`resposta-${index}`}>{question}<span class="faq-sign" aria-hidden="true"></span></summary>
+            <div id={`resposta-${index}`} class="answer"><p>{answer}</p></div>
+          </details>
+        ))}
+      </section>
+    </section>
+  </main>
+  <Footer />
+
+  <a id="whatsapp-flutuante" class="floating-contact" href={directWhatsApp} target="_blank" rel="noopener noreferrer" aria-label="Falar com a recepção pelo WhatsApp" hidden>
+    <img src="/images/icones/whatsapp.png" width="64" height="64" alt="" />
+  </a>
+  <script>
+    import '../scripts/home';
+  </script>
+</SiteLayout>
