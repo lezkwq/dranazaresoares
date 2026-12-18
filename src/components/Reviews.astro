@@ -1,0 +1,127 @@
+---
+import { MAPS_OFICIAL } from '../data/clinic';
+import { reviews } from '../data/reviews';
+---
+
+<section class="section reviews" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+  <div class="wrap" data-review-carousel>
+    <h2 class="section-title" id="avaliacoes-titulo">Depoimentos de pacientes</h2>
+    <ul class="review-list" id="lista-depoimentos" data-review-list role="list" tabindex="0" aria-label="Depoimentos de pacientes no Google">
+      {reviews.map(({ name, quote, photo }) => {
+        const initials = name.trim().split(/\s+/, 2).map((word) => word.charAt(0)).join('').toLocaleUpperCase('pt-BR');
+        return (
+          <li class="review-card">
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">
+                {photo ? <img src={photo} alt="" width="48" height="48" loading="lazy" /> : initials}
+              </span>
+              <h3>{name}</h3>
+            </div>
+            <div class="review-stars" role="img" aria-label="5 de 5 estrelas"><span aria-hidden="true">★★★★★</span></div>
+            <blockquote><p>{quote}</p></blockquote>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="review-actions">
+      <div class="review-controls" data-review-controls hidden>
+        <button class="review-step" type="button" data-review-previous aria-controls="lista-depoimentos" aria-label="Depoimento anterior">
+          <span class="chevron chevron-previous" aria-hidden="true"></span>
+        </button>
+        <span class="review-position" data-review-position aria-live="polite" aria-atomic="true"></span>
+        <button class="review-step" type="button" data-review-next aria-controls="lista-depoimentos" aria-label="Próximo depoimento">
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+      </div>
+      <a class="button review-cta" href={MAPS_OFICIAL} target="_blank" rel="noopener noreferrer">Ver avaliações no Google</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews { background: #eff5ee; border-top: 1px solid #e3ece3; }
+
+  .review-list {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2rem) / 3);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    list-style: none;
+  }
+
+  [data-enhanced] .review-list { scrollbar-width: none; }
+
+  .review-card {
+    min-width: 0;
+    padding: 1.2rem 1.25rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: .95rem;
+    background: var(--white);
+    scroll-snap-align: start;
+  }
+
+  .review-author { display: flex; align-items: center; gap: .75rem; }
+  .review-author h3 { color: var(--deep); font-size: 1.095rem; line-height: 1.22; overflow-wrap: anywhere; }
+  .review-avatar {
+    display: grid;
+    flex: 0 0 48px;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 50%;
+    color: var(--heading);
+    background: #e6f0e6;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .review-card:nth-child(3n+2) .review-avatar { color: #68490d; background: #f4ead6; }
+  .review-card:nth-child(3n+3) .review-avatar { color: #4b506b; background: #edeef5; }
+
+  .review-stars { margin: .65rem 0 .5rem; color: #b67808; font-family: Arial, sans-serif; font-size: 1.18rem; line-height: 1.15; letter-spacing: .075em; }
+  blockquote { margin: 0; font-size: 1rem; line-height: 1.52; overflow-wrap: anywhere; }
+
+  .review-actions, .review-controls { display: flex; align-items: center; justify-content: center; }
+  .review-actions { gap: 1.75rem; flex-wrap: wrap; margin-top: 1.45rem; }
+  .review-controls { gap: .68rem; }
+  .review-position { min-width: 6.2rem; color: var(--heading); font-size: .94rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .review-step {
+    display: grid;
+    flex: 0 0 46px;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid #a6bdad;
+    border-radius: 50%;
+    color: var(--heading);
+    background: var(--white);
+    transition: background-color .2s, border-color .2s;
+  }
+
+  .review-step:not([aria-disabled='true']):hover { background: #deebdf; border-color: var(--green); }
+  .review-step[aria-disabled='true'] { color: #687970; border-color: var(--line); background: #f7faf7; cursor: default; }
+  .chevron { width: 9px; height: 9px; translate: -1px 0; border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg; }
+  .chevron-previous { translate: 1px 0; rotate: -135deg; }
+
+  .review-cta, .review-cta:visited { min-height: 47px; padding-inline: 1.3rem; border-radius: 999px; color: var(--white); background: var(--heading); font-size: 1rem; }
+  .review-cta:hover, .review-cta:active { background: var(--deep); }
+
+  @media (max-width: 800px) {
+    .review-list { grid-auto-columns: calc((100% - 1rem) / 2); }
+  }
+
+  @media (max-width: 600px) {
+    .review-list { grid-auto-columns: 100%; }
+    .review-actions { flex-direction: column; gap: .95rem; margin-top: 1.15rem; }
+    .review-position { min-width: 4.25rem; }
+  }
+</style>

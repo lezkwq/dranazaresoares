@@ -171,6 +171,44 @@ test('página utilizável sem JavaScript', async ({ browser, baseURL }) => {
   await context.close();
 });
 
+test('depoimentos, setas, teclado e botão do Google Maps', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/');
+
+  const reviews = page.getByRole('region', { name: 'Depoimentos de pacientes' });
+  const track = reviews.getByRole('list');
+  const position = reviews.locator('[data-review-position]');
+  const previous = reviews.getByRole('button', { name: 'Depoimento anterior' });
+  const next = reviews.getByRole('button', { name: 'Próximo depoimento' });
+
+  await expect(reviews.getByRole('listitem')).toHaveCount(11);
+  await expect(reviews.getByRole('img', { name: '5 de 5 estrelas' })).toHaveCount(11);
+  await expect(reviews.getByRole('heading', { name: 'Mery Marques' })).toBeVisible();
+  await expect(reviews.locator('.review-avatar').first()).toHaveText('MM');
+  await expect(reviews.getByRole('link', { name: 'Ver avaliações no Google' })).toHaveAttribute('href', MAPS_OFICIAL);
+
+  await expect(position).toHaveText('1 a 3 de 11');
+  await expect(previous).toHaveAttribute('aria-disabled', 'true');
+  await next.click();
+  await expect(position).toHaveText('2 a 4 de 11');
+  await track.press('ArrowLeft');
+  await expect(position).toHaveText('1 a 3 de 11');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(position).toHaveText('1 de 11');
+  for (let index = 2; index <= 11; index++) {
+    await next.click();
+    await expect(position).toHaveText(`${index} de 11`);
+  }
+  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await expect(reviews.getByRole('heading', { name: 'daniele passos' })).toBeInViewport();
+  await previous.press('Enter');
+  await expect(position).toHaveText('10 de 11');
+  await expect(reviews.getByRole('heading', { name: 'Elizabeth Barroso' })).toBeInViewport();
+
+  await expect(page.getByText(/Fotos dos ambientes via|Fotos da clínica via|Foto da clínica via|Nota e quantidade registradas|368 avaliações/)).toHaveCount(0);
+});
+
 test('conteúdo e controles acessíveis com zoom de 200%', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('/');

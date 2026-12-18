@@ -142,6 +142,55 @@ function connectFaq() {
   }
 }
 
+function connectReviews() {
+  const carousel = document.querySelector<HTMLElement>('[data-review-carousel]');
+  const track = carousel?.querySelector<HTMLElement>('[data-review-list]');
+  const controls = carousel?.querySelector<HTMLElement>('[data-review-controls]');
+  const previous = controls?.querySelector<HTMLButtonElement>('[data-review-previous]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-review-next]');
+  const position = controls?.querySelector<HTMLElement>('[data-review-position]');
+  const cards = [...(track?.querySelectorAll('li') ?? [])];
+  const [first, second] = cards;
+  if (!carousel || !track || !controls || !previous || !next || !position || !first || !second) return;
+
+  const measure = () => {
+    const step = Math.max(second.offsetLeft - first.offsetLeft, 1);
+    const visible = Math.min(cards.length, Math.max(Math.round(track.clientWidth / step), 1));
+    const lastStart = cards.length - visible;
+    const index = Math.min(lastStart, Math.max(Math.round(track.scrollLeft / step), 0));
+    return { index, visible, lastStart };
+  };
+
+  const update = () => {
+    const { index, visible, lastStart } = measure();
+    const range = visible === 1 ? `${index + 1}` : `${index + 1} a ${index + visible}`;
+    const label = `${range} de ${cards.length}`;
+    if (position.textContent !== label) position.textContent = label;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === lastStart));
+  };
+
+  const move = (direction: number) => {
+    const { index, lastStart } = measure();
+    const target = cards[Math.min(lastStart, Math.max(index + direction, 0))];
+    if (target) track.scrollTo({ left: target.offsetLeft - first.offsetLeft, behavior: 'instant' });
+  };
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', update, { passive: true });
+  track.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+
+  carousel.dataset.enhanced = 'true';
+  controls.hidden = false;
+  new ResizeObserver(update).observe(track);
+  update();
+}
+
 function connectFloatingContact() {
   const contact = document.getElementById('whatsapp-flutuante');
   const hero = document.getElementById('avaliacao');
@@ -173,5 +222,6 @@ function connectFloatingContact() {
 
 connectAppointment();
 connectGallery();
+connectReviews();
 connectFaq();
 connectFloatingContact();

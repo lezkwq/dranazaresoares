@@ -24,4 +24,6 @@ npm run preview
 
 ## Ativos
 
-As fotos e o símbolo foram fornecidos para a prévia. As fotos disponibilizadas pela clínica via Google Maps têm crédito ao lado das imagens. Os pictogramas de serviços e visita são ilustrações próprias em PNG. A fonte PT Sans usa a licença incluída em `licenses/PT-Sans.txt`. [Origem do ícone do WhatsApp](https://commons.wikimedia.org/wiki/File:WhatsApp_Logo_green.svg).
+As fotos e o símbolo foram fornecidos para a prévia. A clínica disponibilizou as fotos dos ambientes e da fachada via Google Maps. A foto do espaço de apoio é de Charles Granhen. Os pictogramas de serviços e visita são ilustrações próprias em PNG. A fonte PT Sans usa a licença incluída em `licenses/PT-Sans.txt`. [Origem do ícone do WhatsApp](https://commons.wikimedia.org/wiki/File:WhatsApp_Logo_green.svg).
+
+Os depoimentos ficam em `src/data/reviews.ts`. Para substituir as iniciais por uma foto, coloque o arquivo em `public/images/depoimentos/` e preencha o campo `photo` do autor com o caminho público, como `/images/depoimentos/mery.jpg`.
